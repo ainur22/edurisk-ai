@@ -1,0 +1,33 @@
+:root {
+  /* Негізгі түстер */
+  --primary: #1D4ED8;
+  --primary-dark: #123B82;
+  --primary-light: #DBEAFE;
+
+  /* Фон */
+  --background: #F5F7FC;
+  --surface: #FFFFFF;
+
+  /* Мәтін */
+  --text-primary: #111827;
+  --text-secondary: #475569;
+
+  /* Шекара */
+  --border: #E2E8F0;
+
+  /* Тәуекел деңгейлері */
+  --success: #16A34A;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+
+  /* Қосымша */
+  --radius-card: 16px;
+  --radius-button: 12px;
+  --sidebar-width: 260px;
+
+  /* Көлеңке */
+  --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.08);
+
+  /* Қаріп */
+  --font-family: 'Inter', Arial, sans-serif;
+}
