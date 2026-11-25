@@ -11,29 +11,17 @@ import Dashboard from './pages/advisor/Dashboard'
 function App() {
   return (
     <BrowserRouter>
-
       <AppLayout>
-
         <Routes>
 
           <Route
-  path="/advisor/dashboard"
-  element={<Dashboard />}
-/>
+            path="/"
+            element={<Navigate to="/advisor/dashboard" replace />}
+          />
 
           <Route
             path="/advisor/dashboard"
-            element={
-              <>
-                <h1>Басқару панелі</h1>
-
-                <p>
-                  Бүгінгі академиялық көрсеткіштер мен негізгі ақпарат
-                </p>
-
-                <p>Әзірге деректер жоқ</p>
-              </>
-            }
+            element={<Dashboard />}
           />
 
           <Route
@@ -42,9 +30,7 @@ function App() {
           />
 
         </Routes>
-
       </AppLayout>
-
     </BrowserRouter>
   )
 }

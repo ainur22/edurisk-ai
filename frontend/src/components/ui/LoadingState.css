@@ -1,0 +1,54 @@
+.ui-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+}
+
+.ui-loading-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.ui-loading-icon svg {
+  animation: ui-loading-spin 1s linear infinite;
+}
+
+.ui-loading h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary, #111827);
+}
+
+.ui-loading p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-secondary, #475569);
+}
+
+@keyframes ui-loading-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-loading-icon svg {
+    animation: none;
+  }
+}

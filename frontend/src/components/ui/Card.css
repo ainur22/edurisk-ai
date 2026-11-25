@@ -1,0 +1,58 @@
+.ui-card {
+  width: 100%;
+  min-width: 0;
+  padding: 24px;
+  background: var(--card-bg, var(--surface, #ffffff));
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.ui-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.ui-card-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary, #111827);
+  margin: 0;
+}
+
+.ui-card-subtitle {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-secondary, #475569);
+  margin: 8px 0 0;
+}
+
+.ui-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ui-card-content {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .ui-card {
+    padding: 16px;
+  }
+
+  .ui-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ui-card-title {
+    font-size: 20px;
+  }
+}

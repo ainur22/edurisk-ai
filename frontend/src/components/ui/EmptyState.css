@@ -1,0 +1,51 @@
+.ui-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  gap: 14px;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.ui-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 22px;
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.ui-empty-state h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary, #111827);
+}
+
+.ui-empty-state p {
+  max-width: 380px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-secondary, #475569);
+}
+
+.ui-empty-state .ui-button {
+  margin-top: 8px;
+}
+
+@media (max-width: 480px) {
+  .ui-empty-state {
+    min-height: 220px;
+    padding: 24px 16px;
+  }
+
+  .ui-empty-state h3 {
+    font-size: 18px;
+  }
+}

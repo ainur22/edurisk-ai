@@ -1,14 +1,19 @@
 import {
   Users,
   ShieldAlert,
-  GraduationCap,
-  CalendarCheck,
+  ChartNoAxesColumnIncreasing,
+  CircleCheck,
   Upload,
-  ChartNoAxesCombined,
-  FileSpreadsheet
+  FileSpreadsheet,
+  Sparkles
 } from 'lucide-react'
 
 import StatCard from '../../components/ui/StatCard'
+import RiskChart from '../../components/ui/RiskChart'
+import GpaChart from '../../components/ui/GpaChart'
+import RecentActivity from '../../components/ui/RecentActivity'
+import QuickActions from '../../components/ui/QuickActions'
+
 import './Dashboard.css'
 
 export default function Dashboard() {
@@ -17,10 +22,9 @@ export default function Dashboard() {
 
       <div className="dashboard-heading">
         <div>
-          <h1>Басқару панелі</h1>
+          <h1>Қайырлы күн!</h1>
           <p>
-            Студенттердің академиялық көрсеткіштері
-            мен тәуекелдерін бақылау
+            Бүгінгі академиялық көрсеткіштер мен негізгі ақпарат
           </p>
         </div>
 
@@ -33,11 +37,11 @@ export default function Dashboard() {
       <div className="stats-grid">
 
         <StatCard
-          title="Жалпы студенттер"
+          title="Барлық студенттер"
           value="—"
           icon={Users}
           color="blue"
-          description="Тіркелген студенттер саны"
+          description="Студенттердің жалпы саны"
         />
 
         <StatCard
@@ -49,19 +53,19 @@ export default function Dashboard() {
         />
 
         <StatCard
-          title="Орташа GPA"
+          title="Орташа тәуекел"
           value="—"
-          icon={GraduationCap}
-          color="purple"
-          description="Академиялық үлгерім"
+          icon={ChartNoAxesColumnIncreasing}
+          color="orange"
+          description="Бақылауды қажет етеді"
         />
 
         <StatCard
-          title="Сабаққа қатысу"
+          title="Төмен тәуекел"
           value="—"
-          icon={CalendarCheck}
+          icon={CircleCheck}
           color="green"
-          description="Орташа қатысу көрсеткіші"
+          description="Төмен тәуекел деңгейі"
         />
 
       </div>
@@ -69,45 +73,65 @@ export default function Dashboard() {
       <div className="dashboard-charts">
 
         <section className="dashboard-card">
-          <h2>Академиялық динамика</h2>
-          <p>Студенттердің үлгерім көрсеткіштері</p>
+          <h2>Тәуекел деңгейі бойынша студенттер</h2>
+          <p>Студенттердің тәуекел бойынша бөлінуі</p>
 
-          <div className="empty-chart">
-            <ChartNoAxesCombined size={48} />
-            <h3>Әзірге деректер жоқ</h3>
-            <span>
-              Деректер жүктелгеннен кейін
-              диаграмма көрсетіледі
-            </span>
-          </div>
+          <RiskChart />
         </section>
 
         <section className="dashboard-card">
-          <h2>Тәуекел деңгейлері</h2>
-          <p>Студенттердің тәуекел бойынша бөлінуі</p>
+          <h2>GPA динамикасы</h2>
+          <p>Студенттердің академиялық үлгерімі</p>
 
-          <div className="empty-chart">
-            <ShieldAlert size={48} />
-            <h3>Әзірге деректер жоқ</h3>
-            <span>
-              Талдау нәтижелері осы жерде көрсетіледі
-            </span>
+          <GpaChart />
+        </section>
+
+        <section className="dashboard-card ai-card">
+
+          <div className="ai-card-title">
+            <Sparkles size={24} />
+            <h2>AI көмекші</h2>
           </div>
+
+          <h3>Бүгінгі талдау нәтижесі</h3>
+
+          <p>
+            Академиялық деректер жүктелгеннен кейін
+            студенттердің тәуекелдері талданып,
+            жеке ұсыныстар көрсетіледі.
+          </p>
+
+          <button className="ai-analysis-button" disabled>
+            Толық талдауды көру
+          </button>
+
         </section>
 
       </div>
 
-      <section className="dashboard-card">
-        <h2>Назар аударуды қажет ететін студенттер</h2>
+      <div className="dashboard-bottom">
 
-        <div className="empty-chart">
-          <FileSpreadsheet size={44} />
-          <h3>Студенттер тізімі бос</h3>
-          <span>
-            Академиялық деректерді жүктеу қажет
-          </span>
-        </div>
-      </section>
+        <section className="dashboard-card">
+
+          <h2>Жоғары тәуекелдегі студенттер</h2>
+
+          <div className="empty-chart">
+            <FileSpreadsheet size={44} />
+
+            <h3>Студенттер тізімі бос</h3>
+
+            <span>
+              Академиялық деректерді жүктеу қажет
+            </span>
+          </div>
+
+        </section>
+
+        <RecentActivity />
+
+        <QuickActions />
+
+      </div>
 
     </div>
   )

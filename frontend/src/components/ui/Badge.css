@@ -1,0 +1,48 @@
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* Жоғары тәуекел */
+
+.ui-badge-high {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Орташа тәуекел */
+
+.ui-badge-medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* Төмен тәуекел */
+
+.ui-badge-low {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* Анықталмаған тәуекел */
+
+.ui-badge-unknown {
+  background: #f1f5f9;
+  color: #475569;
+}

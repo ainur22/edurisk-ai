@@ -1,0 +1,85 @@
+.ui-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-color, var(--border, #e2e8f0));
+  border-radius: 12px;
+}
+
+.ui-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 15px;
+}
+
+.ui-table thead {
+  background: var(--background, #f5f7fc);
+}
+
+.ui-table th {
+  padding: 16px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary, #475569);
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border-color, #e2e8f0);
+}
+
+.ui-table td {
+  padding: 16px 18px;
+  color: var(--text-primary, #111827);
+  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  vertical-align: middle;
+}
+
+.ui-table tbody tr {
+  transition: background 0.2s;
+}
+
+.ui-table tbody tr:hover {
+  background: var(--background, #f5f7fc);
+}
+
+.ui-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Деректер жоқ кездегі көрініс */
+
+.ui-table-empty {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  padding: 24px;
+  color: #94a3b8;
+}
+
+.ui-table-empty h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary, #111827);
+  margin: 0;
+}
+
+.ui-table-empty p {
+  font-size: 14px;
+  color: var(--text-secondary, #475569);
+  margin: 0;
+}
+
+/* Мобильді нұсқа */
+
+@media (max-width: 768px) {
+  .ui-table {
+    min-width: 600px;
+  }
+
+  .ui-table th,
+  .ui-table td {
+    padding: 12px 14px;
+  }
+}
