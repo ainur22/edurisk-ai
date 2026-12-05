@@ -1,0 +1,228 @@
+.students-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+/* Беттің тақырыбы */
+
+.students-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.students-page-header h1 {
+  font-size: 32px;
+  font-weight: 750;
+  color: var(--text-primary, #111827);
+  margin: 0 0 10px;
+}
+
+.students-page-header p {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-secondary, #475569);
+  margin: 0;
+}
+
+/* Статистикалық карточкалар */
+
+.students-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.student-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  background: var(--card-bg, var(--surface, #ffffff));
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 16px;
+  border-left: 4px solid #2563eb;
+}
+
+.student-stat span {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-secondary, #475569);
+}
+
+.student-stat strong {
+  font-size: 34px;
+  font-weight: 750;
+  color: #2563eb;
+}
+
+.student-stat.high {
+  border-left-color: #ef4444;
+}
+
+.student-stat.high strong {
+  color: #ef4444;
+}
+
+.student-stat.medium {
+  border-left-color: #f59e0b;
+}
+
+.student-stat.medium strong {
+  color: #b45309;
+}
+
+.student-stat.low {
+  border-left-color: #16a34a;
+}
+
+.student-stat.low strong {
+  color: #16a34a;
+}
+
+/* Іздеу және сүзгілер */
+
+.students-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.students-search {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 220px;
+  gap: 10px;
+  padding: 0 14px;
+  min-height: 46px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 10px;
+  background: var(--card-bg, var(--surface, #ffffff));
+  color: var(--text-secondary, #475569);
+}
+
+.students-search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary, #111827);
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.students-search:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px #dbeafe;
+}
+
+.students-filters select {
+  min-height: 46px;
+  max-width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 10px;
+  background: var(--card-bg, var(--surface, #ffffff));
+  color: var(--text-primary, #111827);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.students-filters select:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.students-result-count {
+  font-size: 14px;
+  color: var(--text-secondary, #475569);
+  margin-bottom: 18px;
+}
+
+/* Студент туралы ақпарат */
+
+.student-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.student-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.student-name-cell strong {
+  display: block;
+  font-size: 15px;
+  color: var(--text-primary, #111827);
+}
+
+.student-name-cell span {
+  display: block;
+  font-size: 13px;
+  color: var(--text-secondary, #475569);
+  margin-top: 5px;
+}
+
+.student-gpa {
+  font-size: 16px;
+  color: #2563eb;
+}
+
+/* Планшет */
+
+@media (max-width: 1100px) {
+  .students-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Телефон */
+
+@media (max-width: 768px) {
+  .students-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .students-page-header h1 {
+    font-size: 26px;
+  }
+
+  .students-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .students-search {
+    min-width: 0;
+  }
+
+  .student-stat {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .students-stats {
+    grid-template-columns: 1fr;
+  }
+}

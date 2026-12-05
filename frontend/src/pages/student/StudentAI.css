@@ -1,0 +1,379 @@
+﻿.sai-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sai-heading h1 {
+  font-size: 32px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  margin: 0 0 8px;
+}
+
+.sai-heading p {
+  color: var(--text-secondary);
+  font-size: 15px;
+  margin: 0;
+}
+
+.sai-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 20px;
+  min-height: 650px;
+}
+
+.sai-history {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.sai-new-chat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  padding: 13px;
+  background: #1d4ed8;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sai-new-chat:hover {
+  background: #123b82;
+}
+
+.sai-history h3 {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 28px 0 18px;
+}
+
+.sai-history-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 30px 8px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.sai-history-empty p {
+  font-size: 13px;
+  margin: 0;
+}
+
+.sai-history-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: var(--primary-light);
+  border-radius: 9px;
+  color: #1d4ed8;
+  font-size: 13px;
+}
+
+.sai-history-item svg {
+  flex-shrink: 0;
+}
+
+.sai-history-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sai-chat {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.sai-chat-header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sai-bot-icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-light);
+  color: #1d4ed8;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.sai-chat-header h3 {
+  font-size: 17px;
+  margin: 0 0 5px;
+}
+
+.sai-chat-header p {
+  color: var(--text-secondary);
+  font-size: 12px;
+  margin: 0;
+}
+
+.sai-status {
+  margin-left: auto;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.sai-chat-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+  min-height: 400px;
+}
+
+.sai-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  text-align: center;
+}
+
+.sai-welcome-icon {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-light);
+  color: #1d4ed8;
+  border-radius: 22px;
+  margin-bottom: 24px;
+}
+
+.sai-welcome h2 {
+  font-size: 25px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.sai-welcome > p {
+  max-width: 450px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.sai-suggestions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 600px;
+  margin-top: 32px;
+}
+
+.sai-suggestions button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sai-suggestions button svg {
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.sai-suggestions button:hover {
+  background: var(--primary-light);
+  border-color: #bfdbfe;
+}
+
+.sai-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-height: 450px;
+  overflow-y: auto;
+}
+
+.sai-user-message {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 12px;
+  color: #1d4ed8;
+}
+
+.sai-user-message svg {
+  flex-shrink: 0;
+}
+
+.sai-user-message > div {
+  max-width: 80%;
+  padding: 14px 18px;
+  background: var(--primary-light);
+  border-radius: 14px 4px 14px 14px;
+  color: #1e3a8a;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.sai-notice {
+  padding: 16px;
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.sai-chat-footer {
+  padding: 20px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.sai-input-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+}
+
+.sai-input-form:focus-within {
+  border-color: #2563eb;
+  outline: 2px solid var(--primary-light);
+}
+
+.sai-input-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.sai-input-form button {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1d4ed8;
+  border: none;
+  border-radius: 9px;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.sai-input-form button:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.sai-chat-footer > p {
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-align: center;
+  margin: 12px 0 0;
+}
+
+.sai-page button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1100px) {
+  .sai-layout {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+
+  .sai-suggestions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 850px) {
+  .sai-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sai-history {
+    padding: 16px;
+  }
+
+  .sai-history-empty {
+    padding: 10px;
+  }
+
+  .sai-suggestions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .sai-heading h1 {
+    font-size: 26px;
+  }
+
+  .sai-chat-body {
+    padding: 20px;
+  }
+
+  .sai-suggestions {
+    grid-template-columns: 1fr;
+  }
+
+  .sai-welcome h2 {
+    font-size: 21px;
+  }
+
+  .sai-chat-header,
+  .sai-chat-footer {
+    padding: 16px;
+  }
+
+  .sai-status {
+    font-size: 10px;
+    padding: 6px 8px;
+  }
+}

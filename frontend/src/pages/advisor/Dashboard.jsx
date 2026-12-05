@@ -1,3 +1,4 @@
+﻿import useApiData from '../../services/useApiData'
 import {
   Users,
   ShieldAlert,
@@ -17,6 +18,11 @@ import QuickActions from '../../components/ui/QuickActions'
 import './Dashboard.css'
 
 export default function Dashboard() {
+  const { data, loading, error } = useApiData('/dashboard')
+
+  if (loading) return <p>Жүктелуде...</p>
+  if (error) return <p role="alert">{error}</p>
+
   return (
     <div className="dashboard">
 
@@ -38,7 +44,7 @@ export default function Dashboard() {
 
         <StatCard
           title="Барлық студенттер"
-          value="—"
+          value={data?.totalStudents ?? "—"}
           icon={Users}
           color="blue"
           description="Студенттердің жалпы саны"
@@ -46,7 +52,7 @@ export default function Dashboard() {
 
         <StatCard
           title="Жоғары тәуекел"
-          value="—"
+          value={data?.highRisk ?? "—"}
           icon={ShieldAlert}
           color="red"
           description="Назар аударуды қажет етеді"
@@ -54,7 +60,7 @@ export default function Dashboard() {
 
         <StatCard
           title="Орташа тәуекел"
-          value="—"
+          value={data?.mediumRisk ?? "—"}
           icon={ChartNoAxesColumnIncreasing}
           color="orange"
           description="Бақылауды қажет етеді"
@@ -62,7 +68,7 @@ export default function Dashboard() {
 
         <StatCard
           title="Төмен тәуекел"
-          value="—"
+          value={data?.lowRisk ?? "—"}
           icon={CircleCheck}
           color="green"
           description="Төмен тәуекел деңгейі"
@@ -76,14 +82,14 @@ export default function Dashboard() {
           <h2>Тәуекел деңгейі бойынша студенттер</h2>
           <p>Студенттердің тәуекел бойынша бөлінуі</p>
 
-          <RiskChart />
+          <RiskChart statistics={data} />
         </section>
 
         <section className="dashboard-card">
           <h2>GPA динамикасы</h2>
           <p>Студенттердің академиялық үлгерімі</p>
 
-          <GpaChart />
+          <GpaChart data={data?.gpaHistory || []} />
         </section>
 
         <section className="dashboard-card ai-card">
@@ -127,7 +133,7 @@ export default function Dashboard() {
 
         </section>
 
-        <RecentActivity />
+        <RecentActivity activities={data?.activities || []} />
 
         <QuickActions />
 

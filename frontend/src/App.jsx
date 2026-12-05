@@ -1,3 +1,4 @@
+﻿import AdvisorSettings from './pages/advisor/AdvisorSettings'
 import {
   BrowserRouter,
   Routes,
@@ -6,33 +7,54 @@ import {
 } from 'react-router-dom'
 
 import AppLayout from './components/layout/AppLayout'
+import ProtectedRoute from './context/ProtectedRoute'
+import Login from './pages/Login'
 import Dashboard from './pages/advisor/Dashboard'
+import Students from './pages/advisor/Students'
+import StudentProfile from './pages/advisor/StudentProfile'
+import Journal from './pages/advisor/Journal'
+import StudentLayout from './pages/student/StudentLayout'
 
 function App() {
   return (
     <BrowserRouter>
-      <AppLayout>
-        <Routes>
+      <Routes>
+        <Route path="/" element={<Navigate to="/login" replace />} />
+        <Route path="/login" element={<Login />} />
 
-          <Route
-            path="/"
-            element={<Navigate to="/advisor/dashboard" replace />}
-          />
+        <Route
+          path="/advisor/*"
+          element={
+            <ProtectedRoute role="advisor">
+              <AppLayout role="advisor">
+                <Routes>
+                  <Route index element={<Navigate to="dashboard" replace />} />
+                  <Route path="dashboard" element={<Dashboard />} />
+                  <Route path="students" element={<Students />} />
+                  <Route path="students/:id" element={<StudentProfile />} />
+                  <Route path="journal" element={<Journal />} />
+          <Route path="settings" element={<AdvisorSettings />} />
+                  <Route path="*" element={<h1>Бөлім әзірленуде</h1>} />
+                </Routes>
+              </AppLayout>
+            </ProtectedRoute>
+          }
+        />
 
-          <Route
-            path="/advisor/dashboard"
-            element={<Dashboard />}
-          />
+        <Route
+          path="/student/*"
+          element={
+            <ProtectedRoute role="student">
+              <StudentLayout />
+            </ProtectedRoute>
+          }
+        />
 
-          <Route
-            path="*"
-            element={<h1>Бөлім әзірленуде</h1>}
-          />
-
-        </Routes>
-      </AppLayout>
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
     </BrowserRouter>
   )
 }
 
 export default App
+

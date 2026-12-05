@@ -55,9 +55,69 @@ p {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
-select:focus-visible {
+select:focus-visible,
+textarea:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 3px;
+}
+
+[data-theme="dark"] .app-layout .sidebar {
+  background: linear-gradient(
+    180deg,
+    #131E30 0%,
+    #111B2D 75%,
+    #172B46 100%
+  );
+  border-color: var(--border);
+  scrollbar-color: var(--border) transparent;
+}
+
+[data-theme="dark"] .app-layout .sidebar-link {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .app-layout .sidebar-link:hover {
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .app-layout .sidebar-link.active {
+  background: #1E3A5F;
+  color: #93C5FD;
+}
+
+[data-theme="dark"] .app-layout .sidebar-footer {
+  background: var(--surface-secondary);
+  border-color: var(--border);
+  color: var(--primary-dark);
+}
+
+[data-theme="dark"] .app-header .theme-switch {
+  background: #19263A;
+  color: #93C5FD;
+}
+
+[data-theme="dark"] .app-header .theme-switch .selected {
+  background: #304866;
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .app-header .header-profile .profile-avatar {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+[data-theme="dark"] .app-content input,
+[data-theme="dark"] .app-content select,
+[data-theme="dark"] .app-content textarea {
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: var(--text-secondary);
 }
 
 @media (max-width: 768px) {
@@ -69,3 +129,22 @@ select:focus-visible {
     font-size: 22px;
   }
 }
+/* StatCard dark mode fix */
+:root[data-theme="dark"] .stat-card {
+    background: var(--surface) !important;
+    border-color: var(--border) !important;
+    color: var(--text-primary) !important;
+}
+
+:root[data-theme="dark"] .stat-card h2,
+:root[data-theme="dark"] .stat-card h3,
+:root[data-theme="dark"] .stat-card .stat-value {
+    color: var(--text-primary) !important;
+}
+
+:root[data-theme="dark"] .stat-card p,
+:root[data-theme="dark"] .stat-card .stat-title,
+:root[data-theme="dark"] .stat-card .stat-description {
+    color: var(--text-secondary) !important;
+}
+

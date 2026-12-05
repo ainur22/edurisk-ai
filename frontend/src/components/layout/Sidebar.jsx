@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom'
+
 import {
   GraduationCap,
   LayoutDashboard,
@@ -11,12 +12,15 @@ import {
   MessageSquare,
   Handshake,
   Bot,
-  Settings
+  Settings,
+  BookOpen,
+  ClipboardList,
+  Lightbulb
 } from 'lucide-react'
 
 import './Sidebar.css'
 
-const menuItems = [
+const advisorMenu = [
   { name: 'Басқару панелі', path: '/advisor/dashboard', icon: LayoutDashboard },
   { name: 'Студенттер', path: '/advisor/students', icon: Users },
   { name: 'Электронды журнал', path: '/advisor/journal', icon: CalendarDays },
@@ -29,26 +33,55 @@ const menuItems = [
   { name: 'AI көмекші', path: '/advisor/assistant', icon: Bot }
 ]
 
-export default function Sidebar() {
+const studentMenu = [
+  { name: 'Басқару панелі', path: '/student/dashboard', icon: LayoutDashboard },
+  { name: 'Оқу процесі', path: '/student/process', icon: BookOpen },
+  { name: 'Үлгерім және тәуекел', path: '/student/progress', icon: ChartNoAxesCombined },
+  { name: 'Тапсырмалар', path: '/student/tasks', icon: ClipboardList },
+  { name: 'AI көмекші', path: '/student/ai', icon: Bot },
+  { name: 'Жеке ұсыныстар', path: '/student/recommendations', icon: Lightbulb }
+]
+
+export default function Sidebar({ role = 'advisor' }) {
+
+  const isStudent = role === 'student'
+
+  const menuItems = isStudent
+    ? studentMenu
+    : advisorMenu
+
   return (
     <aside className="sidebar">
 
       <div className="sidebar-brand">
+
         <div className="brand-icon">
           <GraduationCap size={30} />
         </div>
 
         <div>
           <h2>EduRisk AI</h2>
-          <span>Академиялық аналитика</span>
+
+          <span>
+            {isStudent
+              ? 'Студент кабинеті'
+              : 'Академиялық аналитика'}
+          </span>
         </div>
+
       </div>
 
-      <nav className="sidebar-menu" aria-label="Негізгі мәзір">
+      <nav
+        className="sidebar-menu"
+        aria-label="Негізгі мәзір"
+      >
+
         {menuItems.map(({ name, path, icon: Icon }) => (
           <NavLink
             key={path}
             to={path}
+            title={name}
+            aria-label={name}
             className={({ isActive }) =>
               `sidebar-link ${isActive ? 'active' : ''}`
             }
@@ -57,11 +90,15 @@ export default function Sidebar() {
             <span>{name}</span>
           </NavLink>
         ))}
+
       </nav>
 
       <div className="sidebar-settings">
+
         <NavLink
-          to="/advisor/settings"
+          to={`/${role}/settings`}
+          title="Профиль және баптаулар"
+          aria-label="Профиль және баптаулар"
           className={({ isActive }) =>
             `sidebar-link ${isActive ? 'active' : ''}`
           }
@@ -69,15 +106,18 @@ export default function Sidebar() {
           <Settings size={22} />
           <span>Профиль және баптаулар</span>
         </NavLink>
+
       </div>
 
       <div className="sidebar-footer">
+
         <GraduationCap size={30} />
 
         <div>
           <strong>EduRisk AI</strong>
           <small>Академиялық қолдау жүйесі</small>
         </div>
+
       </div>
 
     </aside>

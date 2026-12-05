@@ -1,33 +1,57 @@
 :root {
-  /* Негізгі түстер */
+  color-scheme: light;
+
   --primary: #1D4ED8;
   --primary-dark: #123B82;
   --primary-light: #DBEAFE;
 
-  /* Фон */
   --background: #F5F7FC;
   --surface: #FFFFFF;
+  --surface-secondary: #F8FAFC;
 
-  /* Мәтін */
   --text-primary: #111827;
   --text-secondary: #475569;
-
-  /* Шекара */
   --border: #E2E8F0;
 
-  /* Тәуекел деңгейлері */
   --success: #16A34A;
   --warning: #F59E0B;
   --danger: #EF4444;
 
-  /* Қосымша */
+  --success-light: #ECFDF5;
+  --warning-light: #FFF7ED;
+  --danger-light: #FEF2F2;
+
   --radius-card: 16px;
   --radius-button: 12px;
   --sidebar-width: 260px;
 
-  /* Көлеңке */
   --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.08);
 
-  /* Қаріп */
   --font-family: 'Inter', Arial, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --primary: #60A5FA;
+  --primary-dark: #93C5FD;
+  --primary-light: #1E3A5F;
+
+  --background: #0B1120;
+  --surface: #131E30;
+  --surface-secondary: #19263A;
+
+  --text-primary: #F1F5F9;
+  --text-secondary: #A5B4C8;
+  --border: #29384D;
+
+  --success: #4ADE80;
+  --warning: #FBBF24;
+  --danger: #F87171;
+
+  --success-light: #14352B;
+  --warning-light: #3D2C18;
+  --danger-light: #3D2029;
+
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.18);
 }

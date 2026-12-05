@@ -1,0 +1,230 @@
+﻿.sp-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sp-heading h1 {
+  font-size: 32px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  margin: 0 0 8px;
+}
+
+.sp-heading p {
+  color: var(--text-secondary);
+  font-size: 15px;
+  margin: 0;
+}
+
+.sp-tabs {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sp-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 5px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sp-tabs button.active {
+  color: #1d4ed8;
+  border-bottom-color: #1d4ed8;
+}
+
+.sp-tabs button:hover {
+  color: #1d4ed8;
+}
+
+.sp-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.sp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  min-width: 0;
+}
+
+.sp-card > span {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.sp-card h2 {
+  font-size: 30px;
+  margin: 14px 0 0;
+}
+
+.sp-card h3 {
+  font-size: 18px;
+  font-weight: 650;
+  margin: 0;
+}
+
+.sp-empty {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.sp-empty svg {
+  color: #94a3b8;
+}
+
+.sp-empty p {
+  max-width: 420px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.sp-calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.sp-calendar-header p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+
+.sp-calendar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.sp-calendar-actions button {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.sp-calendar-actions button:hover {
+  background: var(--primary-light);
+  color: #1d4ed8;
+}
+
+.sp-calendar-scroll {
+  overflow-x: auto;
+}
+
+.sp-calendar {
+  display: grid;
+  grid-template-columns: 75px repeat(5, minmax(110px, 1fr));
+  min-width: 650px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.sp-calendar-day {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 70px;
+  padding: 10px;
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.sp-calendar-day span {
+  font-size: 20px;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+.sp-calendar-row {
+  display: contents;
+}
+
+.sp-calendar-time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 58px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+.sp-calendar-cell {
+  min-height: 58px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+.sp-calendar-note {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 18px 0 0;
+}
+
+.sp-page button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+@media (max-width: 850px) {
+  .sp-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sp-calendar-header {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .sp-heading h1 {
+    font-size: 26px;
+  }
+
+  .sp-card {
+    padding: 18px;
+  }
+
+  .sp-tabs {
+    gap: 14px;
+  }
+
+  .sp-tabs button {
+    font-size: 12px;
+  }
+}

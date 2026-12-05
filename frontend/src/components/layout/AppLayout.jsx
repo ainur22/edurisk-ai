@@ -2,15 +2,18 @@ import Sidebar from './Sidebar'
 import Header from './Header'
 import './AppLayout.css'
 
-export default function AppLayout({ children }) {
+export default function AppLayout({
+  children,
+  role = 'advisor'
+}) {
   return (
     <div className="app-layout">
 
-      <Sidebar />
+      <Sidebar role={role} />
 
       <main className="app-main">
 
-        <Header />
+        <Header role={role} />
 
         <div className="app-content">
           {children}

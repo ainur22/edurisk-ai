@@ -1,5 +1,6 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { Link } from 'react-router-dom'
+
 import {
   Search,
   Sun,
@@ -9,27 +10,22 @@ import {
   UserRound
 } from 'lucide-react'
 
+import useTheme from '../../context/useTheme'
 import './Header.css'
 
-export default function Header() {
-  const [darkMode, setDarkMode] = useState(
-    () => localStorage.getItem('theme') === 'dark'
-  )
-
+export default function Header({ role = 'advisor' }) {
+  const [theme, setTheme] = useTheme()
   const [notificationsOpen, setNotificationsOpen] = useState(false)
 
-  function toggleTheme() {
-    const nextTheme = !darkMode
+  const darkMode = theme === 'dark'
+  const isStudent = role === 'student'
 
-    setDarkMode(nextTheme)
+  let user = null
 
-    document.documentElement.dataset.theme =
-      nextTheme ? 'dark' : 'light'
-
-    localStorage.setItem(
-      'theme',
-      nextTheme ? 'dark' : 'light'
-    )
+  try {
+    user = JSON.parse(localStorage.getItem('user'))
+  } catch {
+    user = null
   }
 
   return (
@@ -49,7 +45,7 @@ export default function Header() {
 
         <button
           className="theme-switch"
-          onClick={toggleTheme}
+          onClick={() => setTheme(darkMode ? 'light' : 'dark')}
           aria-label="Түс режимін ауыстыру"
           aria-pressed={darkMode}
         >
@@ -66,9 +62,7 @@ export default function Header() {
 
           <button
             className="notification-button"
-            onClick={() =>
-              setNotificationsOpen(!notificationsOpen)
-            }
+            onClick={() => setNotificationsOpen(previous => !previous)}
             aria-label="Хабарландырулар"
             aria-expanded={notificationsOpen}
           >
@@ -87,16 +81,16 @@ export default function Header() {
         <div className="header-divider" />
 
         <Link
-          to="/advisor/settings"
+          to={`/${role}/settings`}
           className="header-profile"
         >
           <div className="profile-avatar">
-            <UserRound size={25} />
+            <UserRound size={21} />
           </div>
 
           <div className="profile-info">
-            <strong>Жеке кабинет</strong>
-            <span>Эдвайзер</span>
+            <strong>{user?.name || 'Жеке кабинет'}</strong>
+            <span>{isStudent ? 'Студент' : 'Эдвайзер'}</span>
           </div>
 
           <ChevronDown size={18} />

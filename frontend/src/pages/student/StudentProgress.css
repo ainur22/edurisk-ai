@@ -1,0 +1,284 @@
+﻿.spr-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.spr-heading h1 {
+  font-size: 32px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  margin: 0 0 8px;
+}
+
+.spr-heading p {
+  color: var(--text-secondary);
+  font-size: 15px;
+  margin: 0;
+}
+
+.spr-tabs {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.spr-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 5px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.spr-tabs button.active {
+  color: #1d4ed8;
+  border-bottom-color: #1d4ed8;
+}
+
+.spr-tabs button:hover {
+  color: #1d4ed8;
+}
+
+.spr-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.spr-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  min-width: 0;
+}
+
+.spr-stat {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.spr-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.spr-icon.blue {
+  background: var(--primary-light);
+  color: #2563eb;
+}
+
+.spr-icon.green {
+  background: var(--success-light, #ecfdf5);
+  color: #16a34a;
+}
+
+.spr-stat p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+
+.spr-stat h2 {
+  font-size: 30px;
+  font-weight: 750;
+  margin: 0 0 8px;
+}
+
+.spr-stat small {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.spr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.spr-card h3 {
+  font-size: 18px;
+  font-weight: 650;
+  margin: 0 0 8px;
+}
+
+.spr-description {
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin: 0;
+}
+
+.spr-empty {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  text-align: center;
+  padding: 20px;
+}
+
+.spr-empty svg {
+  color: #94a3b8;
+}
+
+.spr-empty p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.spr-table-scroll {
+  overflow-x: auto;
+}
+
+.spr-table {
+  width: 100%;
+  min-width: 500px;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.spr-table th {
+  padding: 15px;
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.spr-table td {
+  padding: 10px;
+}
+
+.spr-table .spr-empty {
+  min-height: 150px;
+}
+
+.spr-risk-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 0 10px;
+}
+
+.spr-risk-ring {
+  width: 155px;
+  height: 155px;
+  box-sizing: border-box;
+  border: 14px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.spr-risk-ring strong {
+  font-size: 26px;
+  color: var(--text-primary);
+}
+
+.spr-risk-content p {
+  max-width: 300px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 8px 0 0;
+}
+
+.spr-factor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.spr-factor:last-child {
+  border-bottom: none;
+}
+
+.spr-factor strong {
+  color: var(--text-secondary);
+}
+
+.spr-ai-banner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--surface-secondary);
+}
+
+.spr-ai-banner p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.spr-page button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1050px) {
+  .spr-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 850px) {
+  .spr-stat-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .spr-heading h1 {
+    font-size: 26px;
+  }
+
+  .spr-card {
+    padding: 18px;
+  }
+
+  .spr-tabs {
+    gap: 14px;
+    overflow-x: auto;
+  }
+
+  .spr-tabs button {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .spr-ai-banner {
+    align-items: flex-start;
+  }
+}

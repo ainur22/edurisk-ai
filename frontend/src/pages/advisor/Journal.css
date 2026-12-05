@@ -1,0 +1,319 @@
+.journal-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.journal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.journal-header h1 {
+  margin: 0 0 10px;
+  font-size: 32px;
+  font-weight: 750;
+  color: var(--text-primary, #111827);
+}
+
+.journal-header p {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-secondary, #475569);
+}
+
+/* Статистика */
+
+.journal-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.journal-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+}
+
+.journal-stat-icon.blue {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.journal-stat-icon.green {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.journal-stat-icon.red {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.journal-stat-icon.orange {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.journal-stats p {
+  margin: 16px 0 10px;
+  color: var(--text-secondary, #475569);
+}
+
+.journal-stats h2 {
+  margin: 0;
+  font-size: 32px;
+  color: var(--text-primary, #111827);
+}
+
+/* Журнал бөлімдері */
+
+.journal-tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  margin-bottom: 24px;
+}
+
+.journal-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 8px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--text-secondary, #475569);
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.journal-tabs button.active {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+}
+
+/* Сүзгілер */
+
+.journal-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.journal-search {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 220px;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 10px;
+  color: var(--text-secondary, #475569);
+}
+
+.journal-search input {
+  width: 100%;
+  min-height: 44px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary, #111827);
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.journal-search:focus-within {
+  border-color: #2563eb;
+}
+
+.journal-filters select,
+.journal-modal select,
+.journal-modal input {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 10px;
+  background: var(--card-bg, var(--surface, #fff));
+  color: var(--text-primary, #111827);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+/* Кесте */
+
+.journal-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.journal-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.journal-table th {
+  padding: 16px;
+  background: var(--background, #f5f7fc);
+  color: var(--text-secondary, #475569);
+  white-space: nowrap;
+}
+
+.journal-table td {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  color: var(--text-primary, #111827);
+}
+
+.journal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.journal-actions button {
+  padding: 9px;
+  border: none;
+  border-radius: 8px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  cursor: pointer;
+}
+
+.journal-actions button.delete {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* Қатысу мәртебелері */
+
+.journal-status {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.journal-status.present {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.journal-status.absent {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.journal-status.late {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.journal-status.excused {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+/* Модальды терезе */
+
+.journal-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.journal-modal {
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--card-bg, var(--surface, #fff));
+}
+
+.journal-modal h2 {
+  margin: 0 0 24px;
+  color: var(--text-primary, #111827);
+}
+
+.journal-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.journal-modal label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary, #111827);
+}
+
+.journal-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* Адаптивті дизайн */
+
+@media (max-width: 1100px) {
+  .journal-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .journal-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .journal-header h1 {
+    font-size: 26px;
+  }
+
+  .journal-filters {
+    flex-direction: column;
+  }
+
+  .journal-search {
+    min-width: 0;
+  }
+
+  .journal-tabs {
+    gap: 12px;
+  }
+
+  .journal-tabs button {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .journal-stats {
+    grid-template-columns: 1fr;
+  }
+}
