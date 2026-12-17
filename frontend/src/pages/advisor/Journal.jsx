@@ -10,6 +10,7 @@ import {
   Users,
   CheckCircle,
   XCircle,
+  LockKeyhole,
   Clock
 } from 'lucide-react'
 
@@ -18,6 +19,14 @@ import Button from '../../components/ui/Button'
 import EmptyState from '../../components/ui/EmptyState'
 import './Journal.css'
 
+const gradeLimits = {
+  'Аттестация 1': 30,
+  'Аттестация 2': 30,
+  'Емтихан': 40,
+  'Қорытынды балл': 100
+}
+
+const getGradeMax = type => gradeLimits[type] ?? 100
 const attendanceStatuses = {
   present: 'Қатысты',
   absent: 'Қатыспады',
@@ -27,11 +36,15 @@ const attendanceStatuses = {
 
 export default function Journal() {
   const [tab, setTab] = useState('grades')
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(20)
   const [search, setSearch] = useState('')
   const [group, setGroup] = useState('')
   const [subject, setSubject] = useState('')
   const [semester, setSemester] = useState('')
 
+  const [permissions, setPermissions] = useState([])
+  const [onlyMySubjects, setOnlyMySubjects] = useState(false)
   const [students, setStudents] = useState([])
   const [subjects, setSubjects] = useState([])
   const [grades, setGrades] = useState([])
@@ -48,14 +61,16 @@ export default function Journal() {
       api.get('/students'),
       api.get('/journal/subjects'),
       api.get('/journal/grades'),
-      api.get('/journal/attendance')
+      api.get('/journal/attendance'),
+      api.get('/journal/permissions')
     ])
-      .then(([s, sub, g, a]) => {
+      .then(([s, sub, g, a, p]) => {
         if (!active) return
         setStudents(s.data.students)
         setSubjects(sub.data.subjects)
         setGrades(g.data.grades)
         setAttendance(a.data.attendance)
+        setPermissions(p.data.permissions || [])
       })
       .catch(err => {
         if (active) setError(
@@ -74,10 +89,11 @@ export default function Journal() {
   const [editing, setEditing] = useState(null)
 
   const emptyForm = {
+    assignmentId: '',
     studentId: '',
     subjectId: '',
     grade: '',
-    assessmentType: 'Ағымдық бақылау',
+    assessmentType: 'Аттестация 1',
     status: 'present',
     date: new Date().toLocaleDateString('en-CA'),
     lessonNumber: 1
@@ -101,6 +117,10 @@ export default function Journal() {
   }
 
   const openModal = (row = null) => {
+    if (row && !canEdit(row)) {
+      alert('Бұл жазбаны өзгертуге рұқсат жоқ')
+      return
+    }
     setEditing(row)
     setForm(row ? { ...emptyForm, ...row } : emptyForm)
     setModal(true)
@@ -112,16 +132,23 @@ export default function Journal() {
     if (saving) return
     if (!form.studentId || !form.subjectId) return
 
+    if (!editing && !selectedAssignment) {
+      alert('Өзіңізге бекітілген пәнді таңдаңыз')
+      return
+    }
+
+    if (editing && !canEdit(editing)) return
+
     if (
       tab === 'grades' &&
       (
         form.grade === '' ||
         !Number.isFinite(Number(form.grade)) ||
         Number(form.grade) < 0 ||
-        Number(form.grade) > 100
+        Number(form.grade) > getGradeMax(form.assessmentType)
       )
     ) {
-      alert('Баға 0 мен 100 аралығында болуы керек')
+      alert(`Баға 0 мен ${getGradeMax(form.assessmentType)} аралығында болуы керек`)
       return
     }
 
@@ -186,6 +213,24 @@ export default function Journal() {
   const getSubject = id =>
     subjects.find(s => String(s.id) === String(id))
 
+  const sameId = (a, b) => String(a) === String(b)
+
+  const canEdit = row => {
+    const student = getStudent(row.studentId)
+
+    return permissions.some(p =>
+      sameId(p.subjectId, row.subjectId) &&
+      sameId(p.advisorId, row.advisorId) &&
+      p.groupName === student?.group &&
+      p.academicYear === row.academicYear &&
+      sameId(p.semester, row.semester)
+    )
+  }
+
+  const selectedAssignment = permissions.find(p =>
+    sameId(p.assignmentId, form.assignmentId)
+  )
+
   const records = tab === 'grades' ? grades : attendance
 
   const filteredRecords = records.filter(row => {
@@ -193,6 +238,10 @@ export default function Journal() {
     const course = getSubject(row.subjectId)
 
     return (
+      (!onlyMySubjects || permissions.some(p =>
+        sameId(p.subjectId, row.subjectId) &&
+        p.groupName === student?.group
+      )) &&
       (!search ||
         student?.fullName
           ?.toLowerCase()
@@ -202,6 +251,21 @@ export default function Journal() {
       (!semester || String(course?.semester) === semester)
     )
   })
+  const totalPages = Math.max(
+    1, Math.ceil(filteredRecords.length / pageSize)
+  )
+
+  const currentPage = Math.min(page, totalPages)
+
+  const visibleRecords = filteredRecords.slice(
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize
+  )
+
+  useEffect(() => {
+    setPage(1)
+  }, [tab, search, group, subject, semester, pageSize])
+
 
   return (
     <div className="journal-page">
@@ -216,7 +280,7 @@ export default function Journal() {
 
         <Button
           icon={Plus}
-          disabled={!students.length || !subjects.length}
+          disabled={loading || !students.length || !permissions.length}
           onClick={() => openModal()}
         >
           {tab === 'grades'
@@ -294,6 +358,40 @@ export default function Journal() {
           </button>
 
         </div>
+
+                <div className="journal-permission-panel">
+          <div>
+            <strong>Менің пәндерім</strong>
+            <p>Өзгертуге бекітілген пәндер: {permissions.length}</p>
+          </div>
+
+          <div className="journal-permission-switch">
+            <button
+              type="button"
+              className={!onlyMySubjects ? 'active' : ''}
+              onClick={() => {
+                setOnlyMySubjects(false)
+                setPage(1)
+              }}
+            >
+              Барлық пәндер
+            </button>
+
+            <button
+              type="button"
+              className={onlyMySubjects ? 'active' : ''}
+              onClick={() => {
+                setOnlyMySubjects(true)
+                setPage(1)
+              }}
+            >
+              Менің пәндерім
+            </button>
+          </div>
+        </div>
+
+        {loading && <p>Журнал жүктелуде...</p>}
+        {error && <p role="alert">{error}</p>}
 
         <div className="journal-filters">
 
@@ -401,7 +499,7 @@ export default function Journal() {
 
               <tbody>
 
-                {filteredRecords.map(row => (
+                {visibleRecords.map(row => (
                   <tr key={row.id}>
 
                     <td>
@@ -420,7 +518,10 @@ export default function Journal() {
 
                     <td>
                       {tab === 'grades' ? (
-                        <strong>{row.grade}</strong>
+                        <div>
+      <strong>{row.grade} / {getGradeMax(row.assessmentType)}</strong>
+      <div style={{fontSize:12, opacity:0.7}}>{row.assessmentType}</div>
+    </div>
                       ) : (
                         <span
                           className={`journal-status ${row.status}`}
@@ -436,12 +537,14 @@ export default function Journal() {
                         <button
                           type="button"
                           aria-label="Өзгерту"
+                          disabled={!canEdit(row)}
+                          title={canEdit(row) ? "Өзгерту" : "Тек көру"}
                           onClick={() => openModal(row)}
                         >
-                          <Pencil size={18} />
+                          {canEdit(row) ? <Pencil size={18} /> : <LockKeyhole size={18} />}
                         </button>
 
-                        {tab === 'grades' && (
+                        {tab === 'grades' && canEdit(row) && (
                           <button
                             type="button"
                             className="delete"
@@ -465,6 +568,49 @@ export default function Journal() {
           </div>
 
         )}
+        {filteredRecords.length > 0 && (
+          <div className="journal-pagination">
+
+            <span>
+              {(currentPage - 1) * pageSize + 1}–
+              {Math.min(currentPage * pageSize, filteredRecords.length)}
+              {' / '}{filteredRecords.length} жазба
+            </span>
+
+            <div className="journal-pagination-buttons">
+
+              <select
+                aria-label="Бір беттегі жазбалар саны"
+                value={pageSize}
+                onChange={e => setPageSize(Number(e.target.value))}
+              >
+                <option value={20}>20</option>
+                <option value={50}>50</option>
+                <option value={100}>100</option>
+              </select>
+
+              <Button
+                variant="outline"
+                disabled={currentPage <= 1}
+                onClick={() => setPage(currentPage - 1)}
+              >
+                Алдыңғы
+              </Button>
+
+              <span>{currentPage} / {totalPages}</span>
+
+              <Button
+                variant="outline"
+                disabled={currentPage >= totalPages}
+                onClick={() => setPage(currentPage + 1)}
+              >
+                Келесі
+              </Button>
+
+            </div>
+          </div>
+        )}
+
 
       </Card>
 
@@ -487,7 +633,42 @@ export default function Journal() {
                   : 'Қатысуды белгілеу'}
             </h2>
 
-            <form onSubmit={saveRecord}>
+                        <form onSubmit={saveRecord}>
+
+              {!editing && (
+                <label>
+                  Менің пәндерім
+
+                  <select
+                    required
+                    value={form.assignmentId}
+                    onChange={e => {
+                      const assignment = permissions.find(p =>
+                        String(p.assignmentId) === e.target.value
+                      )
+
+                      setForm(previous => ({
+                        ...previous,
+                        assignmentId: e.target.value,
+                        subjectId: assignment?.subjectId || '',
+                        studentId: ''
+                      }))
+                    }}
+                  >
+                    <option value="">Пәнді таңдаңыз</option>
+
+                    {permissions.map(p => (
+                      <option
+                        key={p.assignmentId}
+                        value={p.assignmentId}
+                      >
+                        {p.subjectName} — {p.groupName} —
+                        {p.semester}-семестр ({p.academicYear})
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
 
               <label>
                 Студент
@@ -495,13 +676,18 @@ export default function Journal() {
                 <select
                   required
                   value={form.studentId}
+                   disabled={!!editing || !selectedAssignment}
                   onChange={e =>
                     updateForm('studentId', e.target.value)
                   }
                 >
                   <option value="">Студентті таңдаңыз</option>
 
-                  {students.map(s => (
+                  {students.filter(s =>
+                     editing
+                       ? sameId(s.id, editing.studentId)
+                       : s.group === selectedAssignment?.groupName
+                   ).map(s => (
                     <option key={s.id} value={s.id}>
                       {s.fullName}
                     </option>
@@ -515,6 +701,7 @@ export default function Journal() {
                 <select
                   required
                   value={form.subjectId}
+                   disabled
                   onChange={e =>
                     updateForm('subjectId', e.target.value)
                   }
@@ -546,12 +733,12 @@ export default function Journal() {
 
                 <>
                   <label>
-                    Баға (0–100)
+                    Баға (0–{getGradeMax(form.assessmentType)})
 
                     <input
                       type="number"
                       min="0"
-                      max="100"
+                      max={getGradeMax(form.assessmentType)}
                       step="0.01"
                       required
                       value={form.grade}
@@ -566,6 +753,7 @@ export default function Journal() {
 
                     <select
                       value={form.assessmentType}
+                       disabled={!!editing}
                       onChange={e =>
                         updateForm('assessmentType', e.target.value)
                       }
@@ -573,7 +761,10 @@ export default function Journal() {
                       <option>Ағымдық бақылау</option>
                       <option>Практикалық жұмыс</option>
                       <option>Зертханалық жұмыс</option>
-                      <option>Аралық бақылау</option>
+                      <option>Аттестация 1</option>
+                       <option>Аттестация 2</option>
+                       <option>Қорытынды балл</option>
+                       <option>Аралық бақылау</option>
                       <option>Емтихан</option>
                     </select>
                   </label>
@@ -644,3 +835,8 @@ export default function Journal() {
     </div>
   )
 }
+
+
+
+
+

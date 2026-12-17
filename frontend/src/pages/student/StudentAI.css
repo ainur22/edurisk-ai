@@ -377,3 +377,51 @@
     padding: 6px 8px;
   }
 }
+
+/* Academic assistant messages */
+
+.sai-assistant-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: #2563eb;
+}
+
+.sai-assistant-message > svg {
+  flex-shrink: 0;
+}
+
+.sai-assistant-message > div {
+  max-width: 85%;
+  padding: 18px 20px;
+  background: var(--surface-secondary, var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 4px 16px 16px 16px;
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sai-status.sai-online {
+  background: #dcfce7;
+  color: #15803d;
+  font-weight: 600;
+}
+
+.sai-online::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16a34a;
+  margin-right: 7px;
+}
+
+.sai-messages {
+  scroll-behavior: smooth;
+  padding-right: 6px;
+}
+

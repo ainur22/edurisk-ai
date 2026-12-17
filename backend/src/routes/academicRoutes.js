@@ -12,7 +12,8 @@ const {
 } = require('../controllers/academicController');
 
 const {
-    getMyAcademicData
+    getMyAcademicData,
+    updateTargetGpa
 } = require('../controllers/studentController');
 
 const router = express.Router();
@@ -45,4 +46,12 @@ router.get(
     getMyAcademicData
 );
 
+router.patch(
+    '/student/me/target-gpa',
+    authenticate,
+    authorize('student'),
+    updateTargetGpa
+);
+
 module.exports = router;
+

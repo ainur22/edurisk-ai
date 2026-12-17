@@ -93,11 +93,11 @@ function StudentProcess() {
 
             <div className="sp-card">
               <span>Жалпы кредиттер</span>
-              <h2>{subjects.reduce((sum, s) => sum + Number(s.credits || 0), 0)}</h2>
+              <h2>{subjects.length && subjects.every(s => s.credits != null) ? subjects.reduce((sum, s) => sum + Number(s.credits), 0) : "—"}</h2>
             </div>
 
             <div className="sp-card">
-              <span>Орташа үлгерім</span>
+              <span>Орташа қорытынды балл</span>
               <h2>{student?.averageGrade ?? "—"}</h2>
             </div>
 
@@ -115,7 +115,12 @@ function StudentProcess() {
           <th>Пән</th>
           <th>Кредит</th>
           <th>Семестр</th>
-          <th>Баға</th>
+          <th>Атт. 1 / 30</th>
+          <th>Атт. 2 / 30</th>
+          <th>Семестр / 60</th>
+          <th>Емтихан / 40</th>
+          <th>Қорытынды / 100</th>
+          <th>Әріптік баға</th>
           <th>Қатысу</th>
         </tr>
       </thead>
@@ -124,8 +129,13 @@ function StudentProcess() {
           <tr key={s.id}>
             <td>{s.name}</td>
             <td>{s.credits ?? '—'}</td>
-            <td>{s.semester}</td>
-            <td>{s.grade ?? '—'}</td>
+            <td>{s.semester ?? "—"}</td>
+            <td>{s.attestation1 ?? '—'}</td>
+            <td>{s.attestation2 ?? '—'}</td>
+            <td>{s.semesterScore ?? '—'}</td>
+            <td>{s.exam ?? '—'}</td>
+            <td><strong>{s.officialTotal ?? '—'}</strong></td>
+            <td>{s.letterGrade ?? '—'}</td>
             <td>{s.attendance == null ? '—' : `${s.attendance}%`}</td>
           </tr>
         ))}
@@ -236,3 +246,4 @@ function StudentProcess() {
 }
 
 export default StudentProcess
+

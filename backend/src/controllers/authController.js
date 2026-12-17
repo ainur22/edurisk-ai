@@ -1,4 +1,4 @@
-const bcrypt = require('bcryptjs');
+﻿const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const pool = require('../../db');
 
@@ -80,7 +80,7 @@ async function register(req, res, next) {
                 id: user.id,
                 name: user.full_name,
                 email: user.email,
-                role: user.role
+                role: user.role, roles: user.roles || [user.role]
             }
         });
 
@@ -109,7 +109,15 @@ async function login(req, res, next) {
         }
 
         const result = await pool.query(
-            'SELECT * FROM users WHERE email = $1',
+            `SELECT u.*,
+    ARRAY(
+        SELECT ur.role
+        FROM user_roles ur
+        WHERE ur.user_id = u.id
+        ORDER BY ur.role
+    ) AS roles
+ FROM users u
+ WHERE u.email = $1`,
             [String(email).trim().toLowerCase()]
         );
 
@@ -125,7 +133,7 @@ async function login(req, res, next) {
         const token = jwt.sign(
             {
                 id: user.id,
-                role: user.role
+                role: user.role, roles: user.roles || [user.role]
             },
             process.env.JWT_SECRET,
             {
@@ -141,7 +149,7 @@ async function login(req, res, next) {
                 id: user.id,
                 name: user.full_name,
                 email: user.email,
-                role: user.role
+                role: user.role, roles: user.roles || [user.role]
             }
         });
 
@@ -158,7 +166,7 @@ async function getMe(req, res) {
             id: req.user.id,
             name: req.user.full_name,
             email: req.user.email,
-            role: req.user.role
+            role: req.user.role, roles: req.user.roles
         }
     });
 }

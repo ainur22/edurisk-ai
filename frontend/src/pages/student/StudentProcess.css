@@ -228,3 +228,40 @@
     font-size: 12px;
   }
 }
+
+/* Academic results table */
+
+.sp-page .spr-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.sp-page .spr-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+}
+
+.sp-page .spr-table th {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 15px 12px;
+}
+
+.sp-page .spr-table td {
+    font-size: 14px;
+    padding: 16px 12px;
+    text-align: center;
+}
+
+.sp-page .spr-table td:first-child,
+.sp-page .spr-table th:first-child {
+    text-align: left;
+    min-width: 210px;
+}
+
+.sp-page .spr-table td strong {
+    color: var(--primary, #1D4ED8);
+}
+

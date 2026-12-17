@@ -60,8 +60,11 @@ app.get('/api/db-test', async (req, res) => {
 
 // Авторизация маршруттары
 app.use('/api/auth', authRoutes);
+app.use('/api/groups', require('./src/routes/groupRoutes'));
+app.use('/api/excel', require('./src/routes/excelRoutes'));
 app.use('/api/journal', require('./src/routes/journalRoutes'));
 app.use('/api', require('./src/routes/academicRoutes'));
+app.use('/api/student/study-plans', require('./src/routes/studyPlanRoutes'));
 
 // 404 қатесі
 app.use((req, res) => {
@@ -89,4 +92,7 @@ app.listen(PORT, () => {
     console.log(`API: http://localhost:${PORT}/api`);
     console.log('================================');
 });
+
+
+
 

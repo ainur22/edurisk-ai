@@ -1,4 +1,5 @@
-﻿const pool = require('../../db');
+﻿const { calculateAcademicResult } = require('../services/academicService');
+const pool = require('../../db');
 
 const studentQuery = `
     SELECT
@@ -8,6 +9,9 @@ const studentQuery = `
         COALESCE(s.specialty, g.specialty) AS specialty,
         s.course,
         s.gpa::float AS gpa,
+s.semester_gpa::float AS "semesterGpa",
+s.yearly_gpa::float AS "yearlyGpa",
+r.risk_score::float AS "riskScore",
         COALESCE(r.risk_level, 'unknown') AS "riskLevel",
         COALESCE(r.risk_factors, '[]'::jsonb) AS "riskFactors",
         r.recommendation,
@@ -17,7 +21,7 @@ const studentQuery = `
         ON g.id = s.group_id
         AND g.advisor_id = s.advisor_id
     LEFT JOIN LATERAL (
-        SELECT risk_level, risk_factors, recommendation
+        SELECT risk_level, risk_score, risk_factors, recommendation
         FROM risks
         WHERE student_id = s.id
           AND advisor_id = s.advisor_id
@@ -84,6 +88,48 @@ async function getStudent(req, res, next) {
                 sub.name,
                 sub.credits,
                 sub.semester,
+(
+    SELECT gr.grade::float
+    FROM grades gr
+    WHERE gr.student_id = $2
+      AND gr.subject_id = sub.id
+      AND gr.advisor_id = $1
+      AND gr.assessment_type = 'Аттестация 1' ORDER BY gr.updated_at DESC NULLS LAST, gr.id DESC LIMIT 1
+) AS "attestation1",
+(
+    SELECT gr.grade::float
+    FROM grades gr
+    WHERE gr.student_id = $2
+      AND gr.subject_id = sub.id
+      AND gr.advisor_id = $1
+      AND gr.assessment_type = 'Аттестация 2' ORDER BY gr.updated_at DESC NULLS LAST, gr.id DESC LIMIT 1
+) AS "attestation2",
+(
+    SELECT gr.grade::float
+    FROM grades gr
+    WHERE gr.student_id = $2
+      AND gr.subject_id = sub.id
+      AND gr.advisor_id = $1
+      AND gr.assessment_type = 'Емтихан' ORDER BY gr.updated_at DESC NULLS LAST, gr.id DESC LIMIT 1
+) AS exam,
+(
+    SELECT gr.grade::float
+    FROM grades gr
+    WHERE gr.student_id = $2
+      AND gr.subject_id = sub.id
+      AND gr.advisor_id = $1
+      AND gr.assessment_type = 'Қорытынды балл' ORDER BY gr.updated_at DESC NULLS LAST, gr.id DESC LIMIT 1
+) AS "finalGrade",
+(
+    SELECT gr.letter_grade
+    FROM grades gr
+    WHERE gr.student_id = $2
+      AND gr.subject_id = sub.id
+      AND gr.advisor_id = $1
+      AND gr.assessment_type = 'Қорытынды балл'
+    ORDER BY gr.updated_at DESC, gr.id DESC
+    LIMIT 1
+) AS "letterGrade",
                 (
                     SELECT ROUND(AVG(gr.grade), 2)::float
                     FROM grades gr
@@ -120,13 +166,13 @@ async function getStudent(req, res, next) {
                         AND a.advisor_id = $1
                   )
               )
-            ORDER BY sub.semester, sub.name
+            ORDER BY sub.semester NULLS LAST, sub.name
         `, [req.user.id, id]);
 
         res.json({
             success: true,
             student: result.rows[0],
-            subjects: subjects.rows,
+            subjects: subjects.rows.map(calculateAcademicResult),
             gpaHistory: []
         });
     } catch (error) {
@@ -146,7 +192,26 @@ async function getDashboard(req, res, next) {
             .map(s => s.gpa)
             .filter(gpa => gpa !== null);
 
-        const count = level =>
+        const grades = await pool.query(`
+    SELECT assessment_type AS name,
+           ROUND(AVG(grade), 1)::float AS average,
+           COUNT(*)::int AS count
+    FROM grades
+    WHERE advisor_id = $1
+    GROUP BY assessment_type
+    ORDER BY assessment_type
+`, [req.user.id]);
+
+const uploads = await pool.query(`
+    SELECT id, file_name AS name,
+           uploaded_at AS date, status
+    FROM uploads
+    WHERE user_id = $1 AND status = 'completed'
+    ORDER BY uploaded_at DESC
+    LIMIT 5
+`, [req.user.id]);
+
+const count = level =>
             students.filter(s => s.riskLevel === level).length;
 
         res.json({
@@ -159,11 +224,12 @@ async function getDashboard(req, res, next) {
             averageGpa: gpas.length
                 ? Number((gpas.reduce((a, b) => a + b, 0) / gpas.length).toFixed(2))
                 : null,
-            highRiskStudents: students.filter(
-                s => s.riskLevel === 'high'
-            ),
+            highRiskStudents: students
+    .filter(s => s.riskLevel === 'high')
+    .sort((a,b) => (a.gpa ?? 4) - (b.gpa ?? 4)),
             gpaHistory: [],
-            activities: []
+            activities: uploads.rows,
+gradeStatistics: grades.rows
         });
     } catch (error) {
         next(error);
@@ -175,3 +241,9 @@ module.exports = {
     getStudent,
     getDashboard
 };
+
+
+
+
+
+

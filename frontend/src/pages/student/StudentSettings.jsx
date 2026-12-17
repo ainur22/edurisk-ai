@@ -15,6 +15,10 @@ export default function StudentSettings() {
   const [theme, setTheme] = useTheme()
 
   const [user, setUser] = useState(null)
+  const [notificationSaving, setNotificationSaving] = useState(false)
+  const [notificationReady, setNotificationReady] = useState(false)
+  const [notificationError, setNotificationError] = useState('')
+  const [notificationMessage, setNotificationMessage] = useState('')
   const [profileError, setProfileError] = useState('')
   const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState('')
@@ -37,31 +41,29 @@ export default function StudentSettings() {
 
     api.get('/auth/me')
       .then(({ data }) => {
-        if (!active) return
-
-        setUser(data.user)
-
-        try {
-          const saved = JSON.parse(
-            localStorage.getItem(`notifications_${data.user.id}`)
-          )
-
-          if (saved) {
-            setNotifications({
-              academic: saved.academic === true,
-              risk: saved.risk === true,
-              tasks: saved.tasks === true
-            })
-          }
-        } catch {
-          // Default settings
-        }
+        if (active) setUser(data.user)
       })
       .catch(err => {
         if (active) {
           setProfileError(
             err.response?.data?.message ||
             'Профильді жүктеу мүмкін болмады'
+          )
+        }
+      })
+
+    api.get('/auth/notifications')
+      .then(({ data }) => {
+        if (active) {
+          setNotifications(data.settings)
+          setNotificationReady(true)
+        }
+      })
+      .catch(err => {
+        if (active) {
+          setNotificationError(
+            err.response?.data?.message ||
+            'Баптауларды жүктеу мүмкін болмады'
           )
         }
       })
@@ -75,20 +77,35 @@ export default function StudentSettings() {
       ? 'Студент'
       : '—'
 
-  function toggleNotification(key) {
-    if (!user) return
+  async function toggleNotification(key) {
+    if (!user || notificationSaving || !notificationReady) return
+
+    setNotificationError('')
+    setNotificationMessage('')
+    setNotificationSaving(true)
 
     const updated = {
       ...notifications,
       [key]: !notifications[key]
     }
 
-    setNotifications(updated)
+    try {
+      const { data } = await api.patch(
+        '/auth/notifications',
+        updated
+      )
 
-    localStorage.setItem(
-      `notifications_${user.id}`,
-      JSON.stringify(updated)
-    )
+      setNotifications(data.settings)
+      setNotificationMessage('Баптаулар сақталды')
+
+    } catch (err) {
+      setNotificationError(
+        err.response?.data?.message ||
+        'Баптауларды сақтау мүмкін болмады'
+      )
+    } finally {
+      setNotificationSaving(false)
+    }
   }
 
   async function changePassword(event) {
@@ -397,7 +414,7 @@ export default function StudentSettings() {
                   notifications[item.key] ? 'enabled' : ''
                 }`}
                 onClick={() => toggleNotification(item.key)}
-                disabled={!user}
+                disabled={!user || notificationSaving || !notificationReady}
               >
                 <span />
               </button>
@@ -405,8 +422,20 @@ export default function StudentSettings() {
             </div>
           ))}
 
+                    {notificationError && (
+            <p role="alert" style={{ color: 'var(--danger)' }}>
+              {notificationError}
+            </p>
+          )}
+
+          {notificationMessage && (
+            <p role="status" style={{ color: 'var(--success)' }}>
+              {notificationMessage}
+            </p>
+          )}
+
           <small className="ss-muted">
-            Баптаулар осы браузерде сақталады.
+            Баптаулар жеке аккаунтыңызда сақталады.
             Хабарландыру қызметі әзірге қосылмаған.
           </small>
 
@@ -436,3 +465,4 @@ export default function StudentSettings() {
     </section>
   )
 }
+

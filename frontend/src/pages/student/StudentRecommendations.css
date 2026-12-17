@@ -298,3 +298,89 @@
     flex-wrap: wrap;
   }
 }
+/* Personal academic recommendations */
+
+.sr-personal-result {
+    padding: 26px;
+}
+
+.sr-personal-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.sr-personal-header h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+}
+
+.sr-personal-header p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.sr-risk-badge {
+    margin-left: auto;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    background: #E2E8F0;
+    color: #475569;
+}
+
+.sr-risk-badge.risk-low {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+.sr-risk-badge.risk-medium {
+    background: #FEF3C7;
+    color: #B45309;
+}
+
+.sr-risk-badge.risk-high {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+.sr-recommendation-text {
+    padding: 20px;
+    border: 1px solid var(--border, #E2E8F0);
+    border-left: 4px solid #2563EB;
+    border-radius: 12px;
+    line-height: 1.7;
+}
+
+.sr-recommendation-text h4 {
+    margin: 0 0 10px;
+}
+
+.sr-recommendation-text p {
+    margin: 0;
+}
+
+.sr-factor-list {
+    margin-top: 24px;
+}
+
+.sr-factor-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    margin-top: 10px;
+    border: 1px solid var(--border, #E2E8F0);
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.sr-factor-item svg {
+    flex-shrink: 0;
+    color: #2563EB;
+}
+

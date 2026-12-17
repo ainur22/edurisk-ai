@@ -1,4 +1,5 @@
-﻿const pool = require('../../db');
+﻿const { calculateAcademicResult } = require('../services/academicService');
+const pool = require('../../db');
 
 async function getMyAcademicData(req, res, next) {
     try {
@@ -12,6 +13,9 @@ async function getMyAcademicData(req, res, next) {
                 g.name AS "group",
                 s.course,
                 s.gpa::float AS gpa,
+                s.target_gpa::float AS "targetGpa",
+                 s.semester_gpa::float AS "semesterGpa",
+                 s.yearly_gpa::float AS "yearlyGpa",
                 COALESCE(r.risk_level, 'unknown') AS "riskLevel",
                 r.risk_score::float AS "riskScore",
                 COALESCE(r.risk_factors, '[]'::jsonb) AS "riskFactors",
@@ -55,12 +59,55 @@ async function getMyAcademicData(req, res, next) {
                         sub.credits,
                         sub.semester,
                         (
-                            SELECT ROUND(AVG(gr.grade), 2)::float
+                            SELECT gr.grade::float
                             FROM grades gr
                             WHERE gr.student_id = $1
                               AND gr.advisor_id = $2
                               AND gr.subject_id = sub.id
-                        ) AS grade,
+                              AND gr.assessment_type = 'Аттестация 1'
+                            ORDER BY gr.updated_at DESC NULLS LAST, gr.id DESC
+                            LIMIT 1
+                        ) AS "attestation1",
+                        (
+                            SELECT gr.grade::float
+                            FROM grades gr
+                            WHERE gr.student_id = $1
+                              AND gr.advisor_id = $2
+                              AND gr.subject_id = sub.id
+                              AND gr.assessment_type = 'Аттестация 2'
+                            ORDER BY gr.updated_at DESC NULLS LAST, gr.id DESC
+                            LIMIT 1
+                        ) AS "attestation2",
+                        (
+                            SELECT gr.grade::float
+                            FROM grades gr
+                            WHERE gr.student_id = $1
+                              AND gr.advisor_id = $2
+                              AND gr.subject_id = sub.id
+                              AND gr.assessment_type = 'Емтихан'
+                            ORDER BY gr.updated_at DESC NULLS LAST, gr.id DESC
+                            LIMIT 1
+                        ) AS exam,
+                        (
+                            SELECT gr.grade::float
+                            FROM grades gr
+                            WHERE gr.student_id = $1
+                              AND gr.advisor_id = $2
+                              AND gr.subject_id = sub.id
+                              AND gr.assessment_type = 'Қорытынды балл'
+                            ORDER BY gr.updated_at DESC NULLS LAST, gr.id DESC
+                            LIMIT 1
+                        ) AS "finalGrade",
+                        (
+                            SELECT gr.letter_grade
+                            FROM grades gr
+                            WHERE gr.student_id = $1
+                              AND gr.advisor_id = $2
+                              AND gr.subject_id = sub.id
+                              AND gr.assessment_type = 'Қорытынды балл'
+                            ORDER BY gr.updated_at DESC NULLS LAST, gr.id DESC
+                            LIMIT 1
+                        ) AS "letterGrade",
                         (
                             SELECT ROUND(
                                 100.0 * COUNT(*) FILTER (
@@ -133,12 +180,31 @@ async function getMyAcademicData(req, res, next) {
             ? Math.round(present / counted.length * 1000) / 10
             : null;
 
-        student.averageGrade = grades.rows.length
+        const academicSubjects = subjects.rows.map(subject => {
+            const result = calculateAcademicResult(subject);
+
+            return {
+                ...result,
+                grade: result.officialTotal
+            };
+        });
+
+        const totals = academicSubjects
+            .map(subject => subject.officialTotal)
+            .filter(value => value !== null);
+
+        student.averageGrade = totals.length
             ? Math.round(
-                grades.rows.reduce((sum, g) => sum + g.grade, 0)
-                / grades.rows.length * 100
+                totals.reduce((sum, value) => sum + value, 0)
+                / totals.length * 100
               ) / 100
             : null;
+
+        student.subjectCount = academicSubjects.length;
+
+        student.completedSubjects = academicSubjects.filter(
+            subject => subject.isComplete
+        ).length;
 
         delete student.advisor_id;
 
@@ -146,7 +212,7 @@ async function getMyAcademicData(req, res, next) {
             success: true,
             linked: true,
             student,
-            subjects: subjects.rows,
+            subjects: academicSubjects,
             grades: grades.rows,
             attendance: attendance.rows,
             riskHistory: risks.rows
@@ -157,4 +223,52 @@ async function getMyAcademicData(req, res, next) {
     }
 }
 
-module.exports = { getMyAcademicData };
+async function updateTargetGpa(req, res, next) {
+    try {
+        const raw = req.body.targetGpa;
+
+        if (
+            typeof raw !== 'number' ||
+            !Number.isFinite(raw) ||
+            raw < 0 ||
+            raw > 4
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: 'GPA мәні 0 мен 4 аралығында болуы керек.'
+            });
+        }
+
+        const value = Number(raw.toFixed(2));
+
+        const result = await pool.query(`
+            UPDATE students
+            SET target_gpa = $1
+            WHERE user_id = $2
+            RETURNING target_gpa::float AS "targetGpa"
+        `, [value, req.user.id]);
+
+        if (!result.rowCount) {
+            return res.status(404).json({
+                success: false,
+                message: 'Академиялық аккаунт байланыстырылмаған.'
+            });
+        }
+
+        res.json({
+            success: true,
+            targetGpa: result.rows[0].targetGpa,
+            message: 'Академиялық мақсат сақталды.'
+        });
+
+    } catch (error) {
+        next(error);
+    }
+}
+
+module.exports = {
+    getMyAcademicData,
+    updateTargetGpa
+};
+
+

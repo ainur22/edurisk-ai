@@ -200,3 +200,201 @@
     grid-template-columns: 1fr;
   }
 }
+.profile-metric-list {
+  display: grid;
+  gap: 24px;
+  padding: 20px 0;
+}
+
+.profile-metric-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.profile-metric-track {
+  height: 12px;
+  border-radius: 20px;
+  background: rgba(148,163,184,.2);
+  overflow: hidden;
+}
+
+.profile-metric-track div {
+  height: 100%;
+  border-radius: 20px;
+  transition: width .4s ease;
+}
+
+.profile-subject-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px;
+  margin-top: 10px;
+  border-radius: 10px;
+  background: var(--background,#f5f7fc);
+  border: 1px solid var(--border-color,#e2e8f0);
+  font-size: 14px;
+}
+
+.profile-score-note {
+  padding: 14px;
+  margin-top: 20px;
+  border-radius: 12px;
+  background: rgba(37,99,235,.08);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.student-profile-page {
+  min-width: 0;
+}
+
+.profile-analysis-grid > * {
+  min-width: 0;
+}
+
+
+.profile-gpa-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.profile-gpa-grid p {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary, #64748b);
+    margin-bottom: 12px;
+}
+
+.profile-gpa-grid h2 {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 8px 0;
+    color: var(--primary, #1d4ed8);
+}
+
+.profile-gpa-grid small {
+    font-size: 13px;
+    color: var(--text-secondary, #64748b);
+}
+
+@media (max-width: 1100px) {
+    .profile-gpa-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .profile-gpa-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Academic grades table */
+
+.student-profile-page .ui-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border-color, #e2e8f0);
+}
+
+.student-profile-page .ui-table {
+    width: 100%;
+    min-width: 740px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.student-profile-page .ui-table th {
+    padding: 18px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: normal;
+    text-align: center;
+    background: rgba(29, 78, 216, 0.06);
+    color: var(--text-primary, #111827);
+}
+
+.student-profile-page .ui-table td {
+    padding: 20px 10px;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 1.5;
+    border-bottom: 1px solid var(--border-color, #e2e8f0);
+}
+
+.student-profile-page .ui-table th:first-child {
+    width: 5%;
+}
+
+.student-profile-page .ui-table th:nth-child(2) {
+    width: 35%;
+}
+
+.student-profile-page .ui-table th:nth-child(3) {
+    width: 10%;
+}
+
+.student-profile-page .ui-table th:nth-child(4),
+.student-profile-page .ui-table th:nth-child(5),
+.student-profile-page .ui-table th:nth-child(6) {
+    width: 10%;
+}
+
+.student-profile-page .ui-table th:nth-child(7) {
+    width: 12%;
+}
+
+.student-profile-page .ui-table th:nth-child(8) {
+    width: 8%;
+}
+
+.student-profile-page .ui-table th:nth-child(2),
+.student-profile-page .ui-table td:nth-child(2) {
+    text-align: left;
+    padding-left: 16px;
+}
+
+.student-profile-page .ui-table tbody tr:nth-child(even) {
+    background: rgba(148, 163, 184, 0.045);
+}
+
+.student-profile-page .ui-table tbody tr:hover {
+    background: rgba(29, 78, 216, 0.06);
+}
+
+.student-profile-page .ui-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.academic-subject-name {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.academic-total {
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.profile-gpa-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .profile-gpa-grid {
+        grid-template-columns: 1fr;
+    }
+}
+

@@ -1,4 +1,4 @@
-const jwt = require('jsonwebtoken');
+﻿const jwt = require('jsonwebtoken');
 const pool = require('../../db');
 
 async function authenticate(req, res, next) {
@@ -19,14 +19,23 @@ async function authenticate(req, res, next) {
             process.env.JWT_SECRET
         );
 
-        const result = await pool.query(
-            `SELECT id, full_name, email, role
-             FROM users
-             WHERE id = $1`,
-            [decoded.id]
-        );
+        const result = await pool.query(`
+            SELECT
+                u.id,
+                u.full_name,
+                u.email,
+                u.role,
+                ARRAY(
+                    SELECT ur.role
+                    FROM user_roles ur
+                    WHERE ur.user_id = u.id
+                    ORDER BY ur.role
+                ) AS roles
+            FROM users u
+            WHERE u.id = $1
+        `, [decoded.id]);
 
-        if (result.rows.length === 0) {
+        if (!result.rowCount) {
             return res.status(401).json({
                 success: false,
                 message: 'Пайдаланушы табылмады'
@@ -38,11 +47,11 @@ async function authenticate(req, res, next) {
         next();
 
     } catch (error) {
-        if (
-            error.name === 'JsonWebTokenError' ||
-            error.name === 'TokenExpiredError' ||
-            error.name === 'NotBeforeError'
-        ) {
+        if ([
+            'JsonWebTokenError',
+            'TokenExpiredError',
+            'NotBeforeError'
+        ].includes(error.name)) {
             return res.status(401).json({
                 success: false,
                 message: 'Токен жарамсыз немесе мерзімі аяқталған'
@@ -55,7 +64,9 @@ async function authenticate(req, res, next) {
 
 function authorize(...roles) {
     return (req, res, next) => {
-        if (!req.user || !roles.includes(req.user.role)) {
+        const userRoles = req.user?.roles || [];
+
+        if (!roles.some(role => userRoles.includes(role))) {
             return res.status(403).json({
                 success: false,
                 message: 'Қолжетімділікке рұқсат жоқ'

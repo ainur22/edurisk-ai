@@ -317,3 +317,103 @@
     grid-template-columns: 1fr;
   }
 }
+.journal-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 8px;
+  font-size: 14px;
+}
+
+.journal-pagination-buttons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+
+.journal-pagination {
+    border-top: 1px solid var(--border-color, #e2e8f0);
+    color: var(--text-secondary, #475569);
+}
+
+.journal-pagination select {
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 10px;
+    background: var(--card-bg, var(--surface, #fff));
+    color: var(--text-primary, #111827);
+    font-family: inherit;
+}
+
+.journal-pagination-buttons {
+    flex-wrap: wrap;
+}
+
+.journal-page {
+    min-width: 0;
+}
+
+
+/* Пәндік қолжетімділік */
+
+.journal-permission-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 18px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 12px;
+    background: var(--background, #f5f7fc);
+}
+
+.journal-permission-panel strong {
+    font-size: 16px;
+    color: var(--text-primary, #111827);
+}
+
+.journal-permission-panel p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: var(--text-secondary, #475569);
+}
+
+.journal-permission-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.journal-permission-switch button {
+    padding: 10px 16px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 10px;
+    background: var(--surface, #fff);
+    color: var(--text-primary, #111827);
+    font: inherit;
+    cursor: pointer;
+}
+
+.journal-permission-switch button.active {
+    background: #1d4ed8;
+    color: white;
+    border-color: #1d4ed8;
+}
+
+.journal-actions button:disabled {
+    background: rgba(148, 163, 184, .15);
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.journal-modal select:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+

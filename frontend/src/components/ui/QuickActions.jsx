@@ -1,4 +1,4 @@
-import {
+﻿import {
   Upload,
   Users,
   BookOpen,
@@ -7,7 +7,7 @@ import {
 
 import { Link } from 'react-router-dom'
 
-export default function QuickActions() {
+export default function QuickActions({ onUpload }) {
   return (
     <section className="dashboard-card">
 
@@ -17,7 +17,7 @@ export default function QuickActions() {
 
         <button
           className="quick-action"
-          disabled
+          onClick={onUpload}
         >
           <Upload size={22} />
           <span>Excel есеп жүктеу</span>

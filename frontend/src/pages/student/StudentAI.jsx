@@ -1,3 +1,5 @@
+﻿import useStudentData from '../../services/useStudentData'
+import { getAcademicAnswer } from '../../services/academicAssistant'
 import { useState } from 'react'
 import {
   Bot,
@@ -33,6 +35,7 @@ const suggestions = [
 ]
 
 function StudentAI() {
+  const { student, subjects, loading, error } = useStudentData()
   const [message, setMessage] = useState('')
   const [messages, setMessages] = useState([])
   const [notice, setNotice] = useState('')
@@ -40,17 +43,28 @@ function StudentAI() {
   function handleSend(event) {
     event.preventDefault()
 
-    if (!message.trim()) return
+    const question = message.trim()
+
+    if (!question || loading || error) return
+
+    const answer = getAcademicAnswer(question, student, subjects)
 
     setMessages(previous => [
       ...previous,
-      { id: Date.now(), text: message.trim() }
+      {
+        id: crypto.randomUUID(),
+        role: 'user',
+        text: question
+      },
+      {
+        id: crypto.randomUUID(),
+        role: 'assistant',
+        text: answer
+      }
     ])
 
     setMessage('')
-    setNotice(
-      'AI қызметі әзірге қосылмаған. Жауап алу уақытша қолжетімсіз.'
-    )
+    setNotice('')
   }
 
   function handleNewChat() {
@@ -108,13 +122,13 @@ function StudentAI() {
               <p>Академиялық көмекші</p>
             </div>
 
-            <span className="sai-status">
-              Қосылмаған
+            <span className={`sai-status ${!loading && !error ? "sai-online" : ""}`}>
+              {loading ? 'Жүктелуде...' : error ? 'Қолжетімсіз' : 'Белсенді'}
             </span>
 
           </div>
 
-          <div className="sai-chat-body">
+          <div className="sai-chat-body">{error && <p role="alert">{error}</p>}
 
             {messages.length === 0 ? (
 
@@ -153,9 +167,9 @@ function StudentAI() {
               <div className="sai-messages">
 
                 {messages.map(item => (
-                  <div className="sai-user-message" key={item.id}>
-                    <div>{item.text}</div>
-                    <UserCircle size={30} />
+                  <div className={item.role === "assistant" ? "sai-assistant-message" : "sai-user-message"} key={item.id}>
+                    {item.role === "assistant" && <Bot size={30} />}<div>{item.text}</div>
+                    {item.role === "user" && <UserCircle size={30} />}
                   </div>
                 ))}
 
@@ -189,7 +203,7 @@ function StudentAI() {
 
               <button
                 type="submit"
-                disabled={!message.trim()}
+                disabled={!message.trim() || loading || !!error}
                 aria-label="Сұрақты жіберу"
               >
                 <Send size={21} />
@@ -198,8 +212,8 @@ function StudentAI() {
             </form>
 
             <p>
-              AI қызметі қосылғаннан кейін жауаптар
-              осы жерде көрсетіледі.
+              Көмекші академиялық деректеріңізге негізделген
+              ережелік ұсыныстар береді.
             </p>
 
           </div>

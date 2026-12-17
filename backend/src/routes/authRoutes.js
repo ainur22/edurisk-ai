@@ -21,4 +21,15 @@ router.post('/login', login);
 router.get('/me', authenticate, getMe);
 router.patch('/password', authenticate, changePassword);
 
+
+const {
+    getNotificationSettings,
+    updateNotificationSettings
+} = require('../controllers/notificationSettingsController');
+
+router.get('/notifications', authenticate, getNotificationSettings);
+
+router.patch('/notifications', authenticate, updateNotificationSettings);
+
 module.exports = router;
+

@@ -1,3 +1,6 @@
+﻿import StudyPlanner from './StudyPlanner'
+import api from '../../services/api'
+import useStudentData from '../../services/useStudentData'
 import { useState } from 'react'
 import {
   Target,
@@ -34,34 +37,62 @@ const statistics = [
   }
 ]
 
-const days = [
-  'Дүйсенбі',
-  'Сейсенбі',
-  'Сәрсенбі',
-  'Бейсенбі',
-  'Жұма',
-  'Сенбі',
-  'Жексенбі'
-]
-
 function StudentRecommendations() {
+  const { student, subjects, linked, riskLabel, loading, error: apiError } = useStudentData()
+  const [planStats, setPlanStats] = useState({ progress: null, completed: 0, total: 0 })
   const [goal, setGoal] = useState('')
   const [savedGoal, setSavedGoal] = useState(null)
   const [error, setError] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [success, setSuccess] = useState(false)
 
-  function handleGoal(event) {
+  async function handleGoal(event) {
     event.preventDefault()
+
+    setError('')
+    setSuccess(false)
 
     const value = Number(goal)
 
-    if (!goal || !Number.isFinite(value) || value < 0 || value > 4) {
+    if (!student) {
+      setError('Академиялық аккаунт байланыстырылмаған.')
+      return
+    }
+
+    if (
+      !goal.trim() ||
+      !Number.isFinite(value) ||
+      value < 0 ||
+      value > 4
+    ) {
       setError('GPA мәні 0 мен 4 аралығында болуы керек.')
       return
     }
 
-    setSavedGoal(value.toFixed(2))
-    setError('')
+    try {
+      setSaving(true)
+
+      const response = await api.patch(
+        '/student/me/target-gpa',
+        { targetGpa: value }
+      )
+
+      setSavedGoal(response.data.targetGpa.toFixed(2))
+      setGoal('')
+      setSuccess(true)
+
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+        'Мақсатты сақтау мүмкін болмады.'
+      )
+    } finally {
+      setSaving(false)
+    }
   }
+
+  if (loading) return <p>Жүктелуде...</p>
+  if (apiError) return <p role="alert">{apiError}</p>
 
   return (
     <section className="sr-page">
@@ -88,8 +119,14 @@ function StudentRecommendations() {
 
               <h2>
                 {title === 'Мақсатты GPA'
-                  ? savedGoal ?? '—'
-                  : '—'}
+                  ? savedGoal ?? student?.targetGpa?.toFixed(2) ?? '—'
+                  : title === 'Ағымдағы GPA'
+                    ? student?.gpa ?? '—'
+                    : title === 'Апталық прогресс'
+                      ? planStats.progress == null
+                        ? '—'
+                        : `${planStats.progress}%`
+                    : '—'}
               </h2>
 
               <small>{description}</small>
@@ -129,8 +166,8 @@ function StudentRecommendations() {
             required
           />
 
-          <button type="submit">
-            Мақсат қою
+          <button type="submit" disabled={saving || !student}>
+            {saving ? 'Сақталуда...' : 'Мақсат қою'}
           </button>
 
         </form>
@@ -139,10 +176,10 @@ function StudentRecommendations() {
           <p className="sr-error" role="alert">{error}</p>
         )}
 
-        {savedGoal && !error && (
+        {success && !error && (
           <p className="sr-success" role="status">
             Мақсат белгіленді: GPA {savedGoal}.
-            Әзірге осы бетте ғана сақталады.
+            Академиялық мақсатыңыз сәтті сақталды.
           </p>
         )}
 
@@ -162,55 +199,63 @@ function StudentRecommendations() {
 
       </div>
 
-      <div className="sr-card sr-empty">
+      <div className="sr-card sr-personal-result">
 
-        <div className="sr-empty-icon">
-          <Lightbulb size={34} />
-        </div>
-
-        <h3>Жеке ұсыныстар әзірге жоқ</h3>
-
-        <p>
-          Академиялық деректер талданғаннан кейін
-          сізге арналған ұсыныстар осы жерде көрсетіледі.
-        </p>
-
-      </div>
-
-      <div className="sr-card sr-week-card">
-
-        <div className="sr-week-heading">
-
-          <div>
-            <h2>Апталық оқу жоспары</h2>
-            <p>Апта бойынша оқу әрекеттеріңіз</p>
+        <div className="sr-personal-header">
+          <div className="sr-icon">
+            <Lightbulb size={26} />
           </div>
 
-          <CalendarDays size={24} />
+          <div>
+            <h3>Жеке академиялық талдау</h3>
+            <p>{student?.fullName || 'Студент'}</p>
+          </div>
 
+          <span className={`sr-risk-badge risk-${student?.riskLevel || 'unknown'}`}>
+            {riskLabel}
+          </span>
         </div>
 
-        <div className="sr-week-grid">
+        <div className="sr-recommendation-text">
+          <h4>Жүйенің ұсынысы</h4>
+          <p>
+            {student?.recommendation ||
+              'Академиялық деректер талданғаннан кейін ұсыныстар көрсетіледі.'}
+          </p>
+        </div>
 
-          {days.map(day => (
-            <div className="sr-day" key={day}>
+        {Array.isArray(student?.riskFactors) &&
+          student.riskFactors.length > 0 && (
+          <div className="sr-factor-list">
+            <h4>Назар аудару қажет көрсеткіштер</h4>
 
-              <strong>{day}</strong>
-
-              <div className="sr-day-empty">
-                <BookOpen size={21} />
-                <span>Жоспар жоқ</span>
+            {student.riskFactors.map((factor, index) => (
+              <div className="sr-factor-item" key={index}>
+                <BookOpen size={19} />
+                <span>
+                  {typeof factor === 'string'
+                    ? factor
+                    : factor?.message || factor?.reason ||
+                      factor?.description || factor?.name ||
+                      JSON.stringify(factor)}
+                </span>
               </div>
-
-            </div>
-          ))}
-
-        </div>
+            ))}
+          </div>
+        )}
 
       </div>
+
+      <StudyPlanner
+        subjects={subjects}
+        linked={linked}
+        onProgress={setPlanStats}
+      />
 
     </section>
   )
 }
 
 export default StudentRecommendations
+
+

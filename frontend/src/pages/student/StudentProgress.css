@@ -282,3 +282,86 @@
     align-items: flex-start;
   }
 }
+
+/* Subject performance chart */
+
+.spr-performance-chart {
+    width: 100%;
+    min-width: 0;
+    margin-top: 24px;
+    padding: 8px 0;
+}
+
+.spr-performance-chart .recharts-wrapper {
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.spr-performance-chart .recharts-legend-wrapper {
+    font-size: 12px;
+}
+
+
+/* Risk analysis */
+
+.spr-risk-ring.risk-low {
+    border-color: #16A34A;
+    color: #16A34A;
+}
+
+.spr-risk-ring.risk-medium {
+    border-color: #F59E0B;
+    color: #F59E0B;
+}
+
+.spr-risk-ring.risk-high {
+    border-color: #EF4444;
+    color: #EF4444;
+}
+
+.spr-risk-label.risk-low {
+    color: #16A34A;
+}
+
+.spr-risk-label.risk-medium {
+    color: #D97706;
+}
+
+.spr-risk-label.risk-high {
+    color: #EF4444;
+}
+
+.spr-real-factors {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.spr-real-factor {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--border, #E2E8F0);
+    border-radius: 12px;
+}
+
+.spr-real-factor p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.spr-factor-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: #DBEAFE;
+    color: #1D4ED8;
+    font-weight: 600;
+}
+
