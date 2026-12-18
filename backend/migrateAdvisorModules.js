@@ -1,12 +1,12 @@
-require('dotenv').config();
+﻿require('dotenv').config();
 const pool = require('./db');
 
 async function migrate() {
   const client = await pool.connect();
   try {
     const { rows } = await client.query('SELECT current_database() AS name');
-    if (rows[0].name !== 'edurisk_integration') {
-      throw new Error('Қауіпсіздік: тек edurisk_integration тест базасына рұқсат.');
+    if (rows[0].name !== (process.argv[2] || 'edurisk_integration')) {
+      throw new Error('Қауіпсіздік: дерекқор атауы сәйкес келмейді.');
     }
     await client.query('BEGIN');
     await client.query(`
@@ -53,3 +53,4 @@ migrate().catch(error => {
   console.error(error.message);
   process.exitCode = 1;
 }).finally(() => pool.end());
+
