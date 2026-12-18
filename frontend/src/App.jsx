@@ -1,3 +1,4 @@
+import { Risks, Analytics, Predictions, Reports, Messages, Support, Assistant } from './pages/advisor/AdvisorModules'
 ﻿import AdvisorSettings from './pages/advisor/AdvisorSettings'
 import {
   BrowserRouter,
@@ -33,7 +34,14 @@ function App() {
                   <Route path="students" element={<Students />} />
                   <Route path="students/:id" element={<StudentProfile />} />
                   <Route path="journal" element={<Journal />} />
-          <Route path="settings" element={<AdvisorSettings />} />
+          <Route path="settings" element={<AdvisorSettings />} />                  <Route path="risks" element={<Risks />} />
+                  <Route path="analytics" element={<Analytics />} />
+                  <Route path="predictions" element={<Predictions />} />
+                  <Route path="reports" element={<Reports />} />
+                  <Route path="messages" element={<Messages />} />
+                  <Route path="support" element={<Support />} />
+                  <Route path="assistant" element={<Assistant />} />
+
                   <Route path="*" element={<h1>Бөлім әзірленуде</h1>} />
                 </Routes>
               </AppLayout>

@@ -65,6 +65,8 @@ app.use('/api/excel', require('./src/routes/excelRoutes'));
 app.use('/api/journal', require('./src/routes/journalRoutes'));
 app.use('/api', require('./src/routes/academicRoutes'));
 app.use('/api/student/study-plans', require('./src/routes/studyPlanRoutes'));
+
+app.use('/api/advisor/modules', require('./src/routes/advisorModulesRoutes'));
 
 // 404 қатесі
 app.use((req, res) => {
